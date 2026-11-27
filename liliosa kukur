@@ -1,0 +1,111 @@
+USE tokoabc;
+
+-- ==========================================
+-- 1. Mencari produk yang expired tahun 2026
+-- ==========================================
+SELECT *
+FROM produk
+WHERE YEAR(tgl_exp) = 2026;
+
+
+-- ==========================================
+-- 2. Transaksi pukul 09:00 sampai 12:00
+-- ==========================================
+SELECT *
+FROM transjuals
+WHERE jam BETWEEN '09:00:00' AND '12:00:00';
+
+
+-- ==========================================
+-- 3. Evaluasi kinerja kasir Wayan dan Komang
+-- ==========================================
+SELECT
+    kasir,
+    COUNT(kodepenjualan) AS jumlah_transaksi
+FROM transjuals
+WHERE kasir IN ('Wayan', 'Komang')
+GROUP BY kasir;
+
+
+-- ==========================================
+-- 4. Produk Minuman atau Frozen & Dairy
+-- Harga 7.000 sampai 17.000
+-- Mengandung rasa cokelat
+-- Urut dari harga termurah
+-- ==========================================
+SELECT *
+FROM produk
+WHERE jenisproduk IN ('Minuman', 'Frozen & Dairy')
+AND hargajual BETWEEN 7000 AND 17000
+AND deskripsi LIKE '%cokelat%'
+ORDER BY hargajual ASC;
+
+
+-- ==========================================
+-- 5. Produk teh dan kopi
+-- ==========================================
+SELECT
+    namaproduk,
+    hargajual,
+    kodeproduk
+FROM produk
+WHERE namaproduk LIKE '%teh%'
+OR namaproduk LIKE '%kopi%';
+
+
+-- ==========================================
+-- 6. Foto produk nomor 0010 sampai 0019
+-- Asumsi nama tabel: photoproduk
+-- ==========================================
+-- SELECT
+--     kodephoto,
+--     namapoto,
+--     iscover
+-- FROM photoproduk
+-- WHERE kodephoto BETWEEN '0010' AND '0019';
+
+
+-- ==========================================
+-- 7. Foto produk kategori Minuman dan Snack
+-- Asumsi tabel: photoproduk
+-- ==========================================
+-- SELECT
+--     p.namaproduk,
+--     p.kodeproduk,
+--     ph.namapoto,
+--     ph.iscover
+-- FROM produk p
+-- JOIN photoproduk ph
+--     ON p.kodeproduk = ph.kodeproduk
+-- WHERE p.jenisproduk IN ('Minuman', 'Snack');
+
+
+-- ==========================================
+-- 8. Produk dengan stok kurang dari 5000
+-- ==========================================
+SELECT *
+FROM produk
+WHERE stok < 5000;
+
+
+-- ==========================================
+-- 9. Transaksi kasir Made dan Komang
+-- Pukul 09:00 sampai 15:00
+-- ==========================================
+SELECT *
+FROM transjuals
+WHERE kasir IN ('Made', 'Komang')
+AND jam BETWEEN '09:00:00' AND '15:00:00';
+
+
+-- ==========================================
+-- 10. Total penjualan tanggal 03-05 Oktober 2026
+-- ==========================================
+SELECT
+    SUM(td.qty * p.hargajual) AS total_penjualan
+FROM transjuals t
+JOIN transjualdetails td
+    ON t.kodepenjualan = td.kodepenjualan
+JOIN produk p
+    ON td.kodeproduk = p.kodeproduk
+WHERE t.tgl BETWEEN '2026-10-03' AND '2026-10-05';
